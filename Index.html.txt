@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shilpa ❤️</title>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+margin: 0;
+padding: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background-color: #ffe6e9;
+background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+font-family: Arial, sans-serif;
+overflow: hidden;
+}
+
+.container {
+text-align: center;
+background: white;
+padding: 40px;
+border-radius: 20px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+color: #e91e63;
+font-size: 2.5rem;
+margin-bottom: 30px;
+}
+
+.btn-group {
+display: flex;
+justify-content: center;
+gap: 20px;
+}
+
+button {
+padding: 15px 30px;
+font-size: 1.2rem;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+font-weight: bold;
+}
+
+#yes-btn {
+background-color: #e91e63;
+color: white;
+}
+
+#no-btn {
+background-color: #ff5252;
+color: white;
+}
+
+#popup {
+display: none;
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background-color: #fff0f5;
+border: 3px solid #e91e63;
+border-radius: 15px;
+padding: 40px;
+text-align: center;
+z-index: 100;
+}
+
+.heart {
+font-size: 3rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Shilpa Shukla, Will You Be Mine? ❤️</h1>
+<div class="btn-group">
+<button id="yes-btn">Yes!</button>
+<button id="no-btn">No</button>
+</div>
+</div>
+
+<div id="popup">
+<h2>Thank You, Shilpa ❤️</h2>
+<p>You just made me the happiest person alive 💖</p>
+<div class="heart">💍</div>
+</div>
+
+<!-- Background Music -->
+<audio id="bg-music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById('yes-btn');
+const noBtn = document.getElementById('no-btn');
+const popup = document.getElementById('popup');
+const music = document.getElementById('bg-music');
+
+// Runaway No button 😄
+noBtn.addEventListener('mouseover', () => {
+const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+noBtn.style.position = 'absolute';
+noBtn.style.left = x + 'px';
+noBtn.style.top = y + 'px';
+});
+
+// Yes click
+yesBtn.addEventListener('click', () => {
+popup.style.display = 'block';
+
+// Play music
+music.play();
+
+// Confetti 🎉
+confetti({
+particleCount: 200,
+spread: 120,
+origin: { y: 0.6 }
+});
+});
+</script>
+
+</body>
+</html>
